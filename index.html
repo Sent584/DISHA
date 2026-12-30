@@ -1200,7 +1200,7 @@ html[data-t=black]::view-transition-new(stage){animation-name:bi;animation-fill-
 const T=[...document.querySelectorAll('template')],S=document.getElementById('stage'),H=document.getElementById('hint'),R=document.documentElement;
 let n=Math.min(T.length,Math.max(1,+(location.hash.match(/\d+/)||[1])[0]))-1,started=false,timer;
 const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);S.style.transform=`scale(${k}) translate(-50%,-50%)`};
-const draw=()=>{S.replaceChildren(T[n].content.cloneNode(true));history.replaceState(null,'','#slide-'+(n+1))};
+const draw=()=>{S.replaceChildren(T[n].content.cloneNode(true));try{history.replaceState(null,'','#slide-'+(n+1))}catch(e){}};
 const full=()=>{const f=R.requestFullscreen||R.webkitRequestFullscreen;if(f&&!document.fullscreenElement&&!document.webkitFullscreenElement)try{const p=f.call(R,{navigationUI:'hide'});p&&p.catch(()=>{})}catch(e){}};
 function go(to){
   if(to<0||to>=T.length||to===n)return;
